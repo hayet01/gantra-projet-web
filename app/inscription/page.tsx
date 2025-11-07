@@ -21,7 +21,7 @@ export default function InscriptionPage() {
       {/* Bouton retour */}
       <div className="absolute top-4 left-4 flex items-center text-white text-sm hover:underline">
         <ArrowLeft className="w-4 h-4 mr-1" />
-        <Link href="/home/page">Retour</Link>
+        <Link href="/home">Retour</Link>
       </div>
 
       {/* Titre */}
