@@ -3,10 +3,22 @@
 import { useState } from "react";
 import { ArrowRight, ArrowLeft, Linkedin, Mail } from "lucide-react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 
 export default function ConnexionPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const router = useRouter();
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+    // 👉 Simulation d'une connexion réussie
+    localStorage.setItem("isLoggedIn", "true");
+
+    // Redirige vers la page utilisateur
+    router.push("/utilisateur");
+  };
 
   return (
     <div className="min-h-screen bg-[#0a0f1f] flex flex-col items-center justify-center relative overflow-hidden">
@@ -28,7 +40,8 @@ export default function ConnexionPage() {
           Accédez à vos opportunités de stage
         </p>
 
-        <form className="flex flex-col space-y-4">
+        {/* ✅ onSubmit ajouté ici */}
+        <form className="flex flex-col space-y-4" onSubmit={handleSubmit}>
           <div>
             <label className="block text-gray-300 mb-1">Email</label>
             <input
@@ -71,7 +84,7 @@ export default function ConnexionPage() {
 
         <p className="text-center text-gray-400 text-sm mt-4">
           Pas de compte ?{" "}
-          <a href="#" className="text-blue-400 hover:underline">
+          <a href="/inscription" className="text-blue-400 hover:underline">
             Créer un compte
           </a>
         </p>
